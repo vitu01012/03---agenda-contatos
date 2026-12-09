@@ -24,6 +24,12 @@ def textoExiste(lista, texto, nomeNumero):
             return True
     return False
 
+def buscarContato(lista, nome):
+    for contato in lista:
+        if contato["nome"] == nome:
+            return contato["numero"]
+    return None
+
 def listaVazia(lista):
     return len(lista) == 0
 
@@ -61,6 +67,11 @@ def removerContato(lista, posicao):
     del lista[posicao]
     return nomeContato, numeroContato
 
+def mensagemVoltarMenu():
+    print()
+    print("Retornando ao menu...")
+    print()
+
 # MENU (Selecionar a opção desejada)
 
 separador()
@@ -93,38 +104,49 @@ while (True):
         print("Você escolheu a opção 1.")
         while (True):
             print()
-            respAddNumero = pedirInteiro("Digite o número de telefone para ser adicionado (Ex: 11999990000): ")
-            respAddNumero = str(respAddNumero)
-            print()
-            if len(respAddNumero) < 11 or len(respAddNumero) > 11:
+            respAddNumero = input(str("Digite o número de telefone para ser adicionado, (Ex: 11999990000) ou digite '0' para voltar ao menu.: "))
+            if respAddNumero == "0":
+                mensagemVoltarMenu()
+                break
+            elif not respAddNumero.isdigit():
+                print()
+                print("Esse não é um número de telefone válido. Por favor, tente novamente.")
+                continue
+            elif len(respAddNumero) != 11:
+                print()
                 print("Esse não é um número de telefone válido. Por favor, tente novamente.")
                 continue
             elif textoExiste(listaContatos, respAddNumero, "numero"):
+                print()
                 print("Já existe um contato com esse número de telefone. Por favor, tente novamente.")
                 continue
-            print(f"O número de telefone escolhido foi: {respAddNumero}.")
-            print()
-            while (True):
+            else:
                 print()
-                respAddNome = input("Digite o nome do contato: ")
+                print(f"O número de telefone escolhido foi: {respAddNumero}.")
                 print()
-                if respAddNome == "0":
-                    print("Voltando ao menu inicial...")
-                    parar = True
+                while (True):
+                    print()
+                    respAddNome = input("Digite o nome do contato, ou digite '0' para alterar o número de telefone: ")
+                    print()
+                    if respAddNome == "0":
+                        print()
+                        break
+                    elif respAddNome.strip() == "" or respAddNome.strip() == " ":
+                        print()
+                        print("Não é possível adicionar um contato sem nome. Por favor, tente novamente.")
+                        continue
+                    elif textoExiste(listaContatos, respAddNome, "nome"):
+                        print()
+                        print("Já existe um contato com esse nome. Por favor, tente novamente.")
+                        continue
+                    else:
+                        print()
+                        print(f"O nome do contato {respAddNumero} adicionado é: {respAddNome}.")
+                        adicionarContato(listaContatos, respAddNome, respAddNumero)
+                        parar = True
+                        break
+                if parar:
                     break
-                elif respAddNome.strip() == "" or respAddNome.strip() == " ":
-                    print("Não é possível adicionar um contato sem nome. Por favor, tente novamente.")
-                    continue
-                elif textoExiste(listaContatos, respAddNome, "nome"):
-                    print("Já existe um contato com esse nome. Por favor, tente novamente.")
-                    continue
-                else:
-                    print(f"O nome do contato {respAddNumero} adicionado é: {respAddNome}.")
-                    adicionarContato(listaContatos, respAddNome, respAddNumero)
-                    parar = True
-                    break
-            if parar:
-                break
 
 # OPÇÃO 2 (Mostrar como está a lista de contatos)
 
@@ -138,19 +160,65 @@ while (True):
             print()
             imprimirContatos(listaContatos)
 
+# OPÇÃO 3 (Buscar um contato pelo nome)
+
+    elif respOpcaoMenu == 3:
+        print("Você escolheu a opção 3.")
+        print()
+        while (True):
+            print()
+            nomeBuscado = input("Digite o nome do contato que você gostaria de buscar (Ou digite 0 para voltar ao menu): ")
+            if nomeBuscado == "0":
+                print()
+                print("Retornando ao menu...")
+                print()
+                break
+            else:
+                numeroEncontrado = buscarContato(listaContatos, nomeBuscado)
+                if numeroEncontrado is not None:
+                    print()
+                    print(f"O contato buscado existe na lista e se chama {nomeBuscado}, com o número de telefone {numeroEncontrado}.")
+                    print()
+                    break
+                else:
+                    while (True):
+                        print()
+                        respBuscarDnv = input("O contato buscado não foi encontrado na lista, gostaria de tentar buscar novamente? (S/N): ")
+                        if respBuscarDnv == "N" or respBuscarDnv == "n":
+                            parar = True
+                            break
+                        elif respBuscarDnv == "S" or respBuscarDnv == "s":
+                            break
+                        else:
+                            print()
+                            print("Digite uma resposta válida.")
+            if parar:
+                break
+
 # OPÇÃO 4 (Excluir um contato)
 
     elif respOpcaoMenu == 4:
-        print("Você escolheu a opção 4.")
         if listaVazia(listaContatos):
+            print()
+            print()
             avisoListaVazia()
         else:
+            print()
+            print()
             imprimirContatos(listaContatos)
             print()
-            indiceContatoRemovida = pedirIndice("Qual contato você gostaria de remover? ", len(listaContatos))
-            nomeContatoRemovido, numeroContatoRemovido = removerContato(listaContatos, indiceContatoRemovida)
-            print()
-            print(f"O contato {numeroContatoRemovido} chamado {nomeContatoRemovido} foi removido da lista!")
+            indiceContatoRemovida = pedirIndice("Digite o número de identificação na lista do contato que você deseja remover:  ", len(listaContatos))
+            while (True):
+                print()
+                confirmarDeletarCont = input("Tem certeza que você deseja deletar esse contato? (S/N): ")
+                if confirmarDeletarCont == "N" or confirmarDeletarCont == "n":
+                    print("O contato não foi deletado, retornando ao menu principal do programa...")
+                    break
+                elif confirmarDeletarCont == "S" or confirmarDeletarCont == "s":
+                    nomeContatoRemovido, numeroContatoRemovido = removerContato(listaContatos, indiceContatoRemovida)
+                    print()
+                    print(f"O contato {numeroContatoRemovido} chamado {nomeContatoRemovido} foi removido da lista!")
+                    break
 
 # OPÇÃO 5 (Encerrar o programa)
 
