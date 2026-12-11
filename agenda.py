@@ -108,13 +108,9 @@ while (True):
             if respAddNumero == "0":
                 mensagemVoltarMenu()
                 break
-            elif not respAddNumero.isdigit():
+            elif not respAddNumero.isdigit() or len(respAddNumero) != 11:
                 print()
-                print("Esse não é um número de telefone válido. Por favor, tente novamente.")
-                continue
-            elif len(respAddNumero) != 11:
-                print()
-                print("Esse não é um número de telefone válido. Por favor, tente novamente.")
+                print("Esse não é um número de telefone válido. Por favor, insira 11 dígitos numéricos no formato 11999990000.")
                 continue
             elif textoExiste(listaContatos, respAddNumero, "numero"):
                 print()
