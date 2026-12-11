@@ -206,7 +206,7 @@ while (True):
             indiceContatoRemovida = pedirIndice("Digite o número de identificação na lista do contato que você deseja remover:  ", len(listaContatos))
             while (True):
                 print()
-                confirmarDeletarCont = input("Tem certeza que você deseja deletar esse contato? (S/N): ")
+                confirmarDeletarCont = input(f"Tem certeza que você deseja deletar o contato {listaContatos[indiceContatoRemovida]['nome']} | {listaContatos[indiceContatoRemovida]['numero']}? (S/N): ")
                 if confirmarDeletarCont == "N" or confirmarDeletarCont == "n":
                     print("O contato não foi deletado, retornando ao menu principal do programa...")
                     break
