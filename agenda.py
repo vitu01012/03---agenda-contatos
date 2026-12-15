@@ -20,13 +20,13 @@ def titulo(texto):
 
 def textoExiste(lista, texto, nomeNumero):
     for contato in lista:
-        if contato[nomeNumero] == texto:
+        if limparTexto(contato[nomeNumero]) == limparTexto(texto):
             return True
     return False
 
 def buscarContato(lista, nome):
     for contato in lista:
-        if contato["nome"] == nome:
+        if limparTexto(contato["nome"]) == limparTexto(nome):
             return contato["numero"]
     return None
 
@@ -71,6 +71,9 @@ def mensagemVoltarMenu():
     print()
     print("Retornando ao menu...")
     print()
+
+def limparTexto(texto):
+    return texto.strip().lower()
 
 # MENU (Selecionar a opção desejada)
 
@@ -173,7 +176,7 @@ while (True):
                 numeroEncontrado = buscarContato(listaContatos, nomeBuscado)
                 if numeroEncontrado is not None:
                     print()
-                    print(f"O contato buscado existe na lista e se chama {nomeBuscado}, com o número de telefone {numeroEncontrado}.")
+                    print(f"O contato buscado existe na lista e se chama '{nomeBuscado}', com o número de telefone {numeroEncontrado}.")
                     print()
                     break
                 else:
