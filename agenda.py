@@ -2,46 +2,50 @@
 # guarda contatos (nome e telefone) com menu para adicionar, listar, buscar por nome, remover e sair
 # cada contato é um dicionário, e a lista guarda vários, como no gerenciador de tarefas (outro projeto)
 
-# Listas
-
-listaContatos = [
-    # aqui entra os dicionários com os contatos (indice do contato + nome + numero de telefone)
-]
+import json
 
 # Funções do programa
 
 def separador(caractere="-", tamanho=50):
+    """Imprime uma linha formada pelo caractere escolhido."""
     print(caractere * tamanho)
 
 def titulo(texto):
+    """Exibe um título entre duas linhas separadoras."""
     separador()
     print(texto)
     separador()
 
 def textoExiste(lista, texto, nomeNumero):
+    """Verifica se um texto já existe em determinada coluna dos contatos."""
     for contato in lista:
         if limparTexto(contato[nomeNumero]) == limparTexto(texto):
             return True
     return False
 
 def buscarContato(lista, nome):
+    """Busca um contato pelo nome e retorna seu número, caso seja encontrado."""
     for contato in lista:
         if limparTexto(contato["nome"]) == limparTexto(nome):
             return contato["numero"]
     return None
 
 def listaVazia(lista):
+    """Verifica se a lista de contatos está vazia."""
     return len(lista) == 0
 
 def avisoListaVazia():
+    """Exibe uma mensagem informando que não existem contatos cadastrados."""
     print("A lista de contatos está vazia por enquanto.")
 
 def imprimirContatos(lista):
+    """Exibe todos os contatos cadastrados de forma organizada e numerada."""
     for i in range(len(lista)):
         print(f"[{i+1}] - {nomeBonito(lista[i]['nome'])} - {lista[i]['numero']}")
     print()
 
 def nomeBonito(nome):
+    """Formata um nome, colocando as iniciais das palavras em maiúsculas."""
     conectivos = ('de', 'da', 'do', 'das', 'dos')
     nome = limparTexto(nome)
     listaPalavras = nome.split()
@@ -54,6 +58,7 @@ def nomeBonito(nome):
     return " ".join(listaPalavras)
 
 def pedirInteiro(pergunta):
+    """Solicita um número inteiro e repete a pergunta caso a entrada seja inválida."""
     while (True):
         try:
             numeroInt = int(input(pergunta))
@@ -62,6 +67,7 @@ def pedirInteiro(pergunta):
             print('Erro, digite um número válido.')
 
 def pedirIndice(pergunta, tamanho):
+    """Solicita uma posição válida da lista, considerando que a contagem começa em 1."""
     while True:
         posicao = pedirInteiro(pergunta)
         posicao = posicao - 1
@@ -71,21 +77,40 @@ def pedirIndice(pergunta, tamanho):
             return posicao
 
 def adicionarContato(lista, nome, numero):
+    """Adiciona um novo contato à lista."""
     lista.append({"nome": nome, "numero": numero})
 
 def removerContato(lista, posicao):
+    """Remove um contato da lista e retorna seu nome e número."""
     nomeContato = lista[posicao]["nome"]
     numeroContato = lista[posicao]["numero"]
     del lista[posicao]
     return nomeContato, numeroContato
 
 def mensagemVoltarMenu():
+    """Exibe uma mensagem informando o retorno ao menu principal."""
     print()
     print("Retornando ao menu...")
     print()
 
 def limparTexto(texto):
+    """Remove espaços extras das extremidades e converte o texto para minúsculas."""
     return texto.strip().lower()
+
+def salvarContatos(lista, nomeArquivo):
+    """Salva os contatos cadastrados em um arquivo JSON."""
+    with open(nomeArquivo, "w", encoding="utf-8") as arquivoContatos:
+        json.dump(lista, arquivoContatos, ensure_ascii=False, indent=2)
+
+def carregarContatos(nomeArquivo):
+    """Carrega os contatos de um arquivo JSON ou retorna uma lista vazia caso ele não exista."""
+    try:
+        with open(nomeArquivo, "r", encoding="utf-8") as arquivoContatos:
+            return json.load(arquivoContatos)
+    except FileNotFoundError:
+        return []
+
+listaContatos = carregarContatos("contatos.json")
 
 # MENU (Selecionar a opção desejada)
 
@@ -154,6 +179,7 @@ while (True):
                         print()
                         print(f"O nome do contato {respAddNumero} adicionado é: {respAddNome}.")
                         adicionarContato(listaContatos, respAddNome, respAddNumero)
+                        salvarContatos(listaContatos, "contatos.json")
                         parar = True
                         break
                 if parar:
@@ -229,6 +255,7 @@ while (True):
                     nomeContatoRemovido, numeroContatoRemovido = removerContato(listaContatos, indiceContatoRemovida)
                     print()
                     print(f"O contato {numeroContatoRemovido} chamado {nomeContatoRemovido} foi removido da lista!")
+                    salvarContatos(listaContatos, "contatos.json")
                     break
 
 # OPÇÃO 5 (Encerrar o programa)
