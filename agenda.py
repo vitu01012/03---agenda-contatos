@@ -38,8 +38,20 @@ def avisoListaVazia():
 
 def imprimirContatos(lista):
     for i in range(len(lista)):
-        print(f"[{i+1}] - {lista[i]['nome']} - {lista[i]['numero']}")
+        print(f"[{i+1}] - {nomeBonito(lista[i]['nome'])} - {lista[i]['numero']}")
     print()
+
+def nomeBonito(nome):
+    conectivos = ('de', 'da', 'do', 'das', 'dos')
+    nome = limparTexto(nome)
+    listaPalavras = nome.split()
+    for i in range(len(listaPalavras)):
+        if listaPalavras[i] in conectivos:
+            if i == 0:
+                listaPalavras[i] = listaPalavras[i].title()
+        else:
+            listaPalavras[i] = listaPalavras[i].title()
+    return " ".join(listaPalavras)
 
 def pedirInteiro(pergunta):
     while (True):
